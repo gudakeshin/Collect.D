@@ -1,25 +1,27 @@
 // -------------------------------------------------------------------------
 // 3. Main Application Setup (src/App.tsx)
 // -------------------------------------------------------------------------
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import React, { Suspense, lazy } from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
+import { Box, LinearProgress } from '@mui/material';
 import theme from './theme';
 import { AuthProvider, useAuth } from './hooks/useAuth';
-import Layout from './components/Layout';
-import Login from './pages/Login';
-import Dashboard from './pages/Dashboard';
-import Customers from './pages/Customers';
-import Invoices from './pages/Invoices';
-import Payments from './pages/Payments';
-import Reports from './pages/Reports';
-import Settings from './pages/Settings';
+
+const Layout = lazy(() => import('./components/Layout'));
+const Login = lazy(() => import('./pages/Login'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Customers = lazy(() => import('./pages/Customers'));
+const Invoices = lazy(() => import('./pages/Invoices'));
+const Payments = lazy(() => import('./pages/Payments'));
+const Reports = lazy(() => import('./pages/Reports'));
+const Settings = lazy(() => import('./pages/Settings'));
 
 const PrivateRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const { isAuthenticated } = useAuth();
     if (!isAuthenticated) {
-        return <Navigate to="/login" />;
+        return <Navigate to="/login" replace />;
     }
     return <>{children}</>;
 };
@@ -29,71 +31,29 @@ const App: React.FC = () => {
         <ThemeProvider theme={theme}>
             <CssBaseline />
             <AuthProvider>
-                <Router>
+                <Suspense
+                    fallback={
+                        <Box sx={{ p: 3 }}>
+                            <LinearProgress />
+                        </Box>
+                    }
+                >
                     <Routes>
                         <Route path="/login" element={<Login />} />
-                        <Route
-                            path="/"
-                            element={
-                                <PrivateRoute>
-                                    <Layout>
-                                        <Dashboard />
-                                    </Layout>
-                                </PrivateRoute>
-                            }
-                        />
-                        <Route
-                            path="/customers"
-                            element={
-                                <PrivateRoute>
-                                    <Layout>
-                                        <Customers />
-                                    </Layout>
-                                </PrivateRoute>
-                            }
-                        />
-                        <Route
-                            path="/invoices"
-                            element={
-                                <PrivateRoute>
-                                    <Layout>
-                                        <Invoices />
-                                    </Layout>
-                                </PrivateRoute>
-                            }
-                        />
-                        <Route
-                            path="/payments"
-                            element={
-                                <PrivateRoute>
-                                    <Layout>
-                                        <Payments />
-                                    </Layout>
-                                </PrivateRoute>
-                            }
-                        />
-                        <Route
-                            path="/reports"
-                            element={
-                                <PrivateRoute>
-                                    <Layout>
-                                        <Reports />
-                                    </Layout>
-                                </PrivateRoute>
-                            }
-                        />
-                        <Route
-                            path="/settings"
-                            element={
-                                <PrivateRoute>
-                                    <Layout>
-                                        <Settings />
-                                    </Layout>
-                                </PrivateRoute>
-                            }
-                        />
+
+                        <Route element={<PrivateRoute><Layout /></PrivateRoute>}>
+                            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+                            <Route path="/dashboard" element={<Dashboard />} />
+                            <Route path="/dashboard/customers" element={<Customers />} />
+                            <Route path="/dashboard/invoices" element={<Invoices />} />
+                            <Route path="/dashboard/payments" element={<Payments />} />
+                            <Route path="/dashboard/reports" element={<Reports />} />
+                            <Route path="/dashboard/settings" element={<Settings />} />
+                        </Route>
+
+                        <Route path="*" element={<Navigate to="/dashboard" replace />} />
                     </Routes>
-                </Router>
+                </Suspense>
             </AuthProvider>
         </ThemeProvider>
     );

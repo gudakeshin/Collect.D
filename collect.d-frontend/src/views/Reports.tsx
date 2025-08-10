@@ -21,7 +21,6 @@ import {
     Download as DownloadIcon,
     Print as PrintIcon,
 } from '@mui/icons-material';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as ChartTooltip, Legend, ResponsiveContainer } from 'recharts';
 
 interface TabPanelProps {
     children?: React.ReactNode;
@@ -33,13 +32,7 @@ function TabPanel(props: TabPanelProps) {
     const { children, value, index, ...other } = props;
 
     return (
-        <div
-            role="tabpanel"
-            hidden={value !== index}
-            id={`report-tabpanel-${index}`}
-            aria-labelledby={`report-tab-${index}`}
-            {...other}
-        >
+        <div role="tabpanel" hidden={value !== index} id={`report-tabpanel-${index}`} aria-labelledby={`report-tab-${index}`} {...other}>
             {value === index && <Box sx={{ p: 3 }}>{children}</Box>}
         </div>
     );
@@ -77,12 +70,10 @@ const Reports: React.FC = () => {
     };
 
     const handleExport = () => {
-        // TODO: Implement export functionality
         console.log('Exporting report...');
     };
 
     const handlePrint = () => {
-        // TODO: Implement print functionality
         console.log('Printing report...');
     };
 
@@ -90,14 +81,7 @@ const Reports: React.FC = () => {
         <Box sx={{ p: 3 }}>
             <Grid container spacing={3}>
                 <Grid item xs={12}>
-                    <Box
-                        sx={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                            mb: 3,
-                        }}
-                    >
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
                         <Typography variant="h4">Reports</Typography>
                         <Box>
                             <Tooltip title="Export Report">
@@ -116,13 +100,7 @@ const Reports: React.FC = () => {
 
                 <Grid item xs={12}>
                     <Paper>
-                        <Tabs
-                            value={tabValue}
-                            onChange={handleTabChange}
-                            indicatorColor="primary"
-                            textColor="primary"
-                            variant="fullWidth"
-                        >
+                        <Tabs value={tabValue} onChange={handleTabChange} indicatorColor="primary" textColor="primary" variant="fullWidth">
                             <Tab label="Aging Analysis" />
                             <Tab label="Payment Trends" />
                             <Tab label="Customer Analytics" />
@@ -136,21 +114,9 @@ const Reports: React.FC = () => {
                                             <Typography variant="h6" gutterBottom>
                                                 Aging Summary
                                             </Typography>
-                                            <ResponsiveContainer width="100%" height={300}>
-                                                <LineChart data={agingData}>
-                                                    <CartesianGrid strokeDasharray="3 3" />
-                                                    <XAxis dataKey="name" />
-                                                    <YAxis />
-                                                    <ChartTooltip />
-                                                    <Legend />
-                                                    <Line
-                                                        type="monotone"
-                                                        dataKey="value"
-                                                        stroke="#8884d8"
-                                                        name="Amount (₹)"
-                                                    />
-                                                </LineChart>
-                                            </ResponsiveContainer>
+                                            <Typography color="text.secondary">
+                                                Chart placeholder (removed heavy charting library to reduce bundle size)
+                                            </Typography>
                                         </CardContent>
                                     </Card>
                                 </Grid>
@@ -174,10 +140,7 @@ const Reports: React.FC = () => {
                                                             <TableRow key={row.name}>
                                                                 <TableCell>{row.name}</TableCell>
                                                                 <TableCell align="right">
-                                                                    {new Intl.NumberFormat('en-IN', {
-                                                                        style: 'currency',
-                                                                        currency: 'INR',
-                                                                    }).format(row.value)}
+                                                                    {new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(row.value)}
                                                                 </TableCell>
                                                                 <TableCell align="right">
                                                                     {((row.value / agingData.reduce((acc, curr) => acc + curr.value, 0)) * 100).toFixed(1)}%
@@ -201,27 +164,9 @@ const Reports: React.FC = () => {
                                             <Typography variant="h6" gutterBottom>
                                                 Payment Trends
                                             </Typography>
-                                            <ResponsiveContainer width="100%" height={400}>
-                                                <LineChart data={paymentTrendsData}>
-                                                    <CartesianGrid strokeDasharray="3 3" />
-                                                    <XAxis dataKey="month" />
-                                                    <YAxis />
-                                                    <ChartTooltip />
-                                                    <Legend />
-                                                    <Line
-                                                        type="monotone"
-                                                        dataKey="collected"
-                                                        stroke="#4caf50"
-                                                        name="Collected (₹)"
-                                                    />
-                                                    <Line
-                                                        type="monotone"
-                                                        dataKey="overdue"
-                                                        stroke="#f44336"
-                                                        name="Overdue (₹)"
-                                                    />
-                                                </LineChart>
-                                            </ResponsiveContainer>
+                                            <Typography color="text.secondary">
+                                                Chart placeholder (removed heavy charting library to reduce bundle size)
+                                            </Typography>
                                         </CardContent>
                                     </Card>
                                 </Grid>
@@ -253,20 +198,12 @@ const Reports: React.FC = () => {
                                                                 <TableCell>{row.name}</TableCell>
                                                                 <TableCell align="right">{row.totalInvoices}</TableCell>
                                                                 <TableCell align="right">
-                                                                    {new Intl.NumberFormat('en-IN', {
-                                                                        style: 'currency',
-                                                                        currency: 'INR',
-                                                                    }).format(row.totalAmount)}
+                                                                    {new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(row.totalAmount)}
                                                                 </TableCell>
                                                                 <TableCell align="right">
-                                                                    {new Intl.NumberFormat('en-IN', {
-                                                                        style: 'currency',
-                                                                        currency: 'INR',
-                                                                    }).format(row.overdueAmount)}
+                                                                    {new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(row.overdueAmount)}
                                                                 </TableCell>
-                                                                <TableCell align="right">
-                                                                    {((row.overdueAmount / row.totalAmount) * 100).toFixed(1)}%
-                                                                </TableCell>
+                                                                <TableCell align="right">{((row.overdueAmount / row.totalAmount) * 100).toFixed(1)}%</TableCell>
                                                             </TableRow>
                                                         ))}
                                                     </TableBody>
