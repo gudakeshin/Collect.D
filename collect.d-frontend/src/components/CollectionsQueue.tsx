@@ -3,9 +3,7 @@
 // -------------------------------------------------------------------------
 import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Box, Paper, Typography, CircularProgress, Alert } from '@mui/material';
-import { AgGridReact } from 'ag-grid-react';
-import { ColDef } from 'ag-grid-community';
+import { Box, Paper, Typography, CircularProgress, Alert, List, ListItem, ListItemText } from '@mui/material';
 import apiClient from '../services/apiClient';
 import CallLogger from './CallLogger';
 
@@ -29,14 +27,6 @@ export const CollectionsQueue: React.FC = () => {
         }
     });
 
-    const columnDefs: ColDef[] = [
-        { field: 'account_number', headerName: 'Account Number' },
-        { field: 'customer_name', headerName: 'Customer Name' },
-        { field: 'amount', headerName: 'Amount' },
-        { field: 'due_date', headerName: 'Due Date' },
-        { field: 'status', headerName: 'Status' },
-    ];
-
     if (isLoading) return <CircularProgress />;
     if (error) return <Alert severity="error">Error loading invoices</Alert>;
 
@@ -46,13 +36,16 @@ export const CollectionsQueue: React.FC = () => {
                 Collections Queue
             </Typography>
             <Paper sx={{ p: 2, mb: 2 }}>
-                <div className="ag-theme-alpine" style={{ height: 400, width: '100%' }}>
-                    <AgGridReact
-                        rowData={data}
-                        columnDefs={columnDefs}
-                        onRowClicked={(event) => setSelectedInvoice(event.data)}
-                    />
-                </div>
+                <List>
+                    {data?.map((invoice) => (
+                        <ListItem key={invoice.id} button onClick={() => setSelectedInvoice(invoice)}>
+                            <ListItemText
+                                primary={`${invoice.customer_name} • $${invoice.amount} • ${invoice.status}`}
+                                secondary={`Acct: ${invoice.account_number} • Due: ${invoice.due_date}`}
+                            />
+                        </ListItem>
+                    ))}
+                </List>
             </Paper>
             {selectedInvoice && (
                 <Paper sx={{ p: 2 }}>

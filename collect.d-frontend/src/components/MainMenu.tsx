@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, List, ListItem, ListItemIcon, ListItemText, ListItemButton, Divider } from '@mui/material';
+import { Box, List, ListItem, ListItemIcon, ListItemText, ListItemButton } from '@mui/material';
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
     Dashboard as DashboardIcon,

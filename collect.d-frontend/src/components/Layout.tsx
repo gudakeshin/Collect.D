@@ -3,13 +3,10 @@
 // -------------------------------------------------------------------------
 import React from 'react';
 import { Box, AppBar, Toolbar, Typography, Container } from '@mui/material';
+import { Outlet } from 'react-router-dom';
 import MainMenu from './MainMenu';
 
-interface LayoutProps {
-    children: React.ReactNode;
-}
-
-const Layout: React.FC<LayoutProps> = ({ children }) => {
+const Layout: React.FC = () => {
     return (
         <Box sx={{ display: 'flex' }}>
             <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1 }}>
@@ -31,9 +28,9 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                     bgcolor: 'background.default',
                 }}
             >
-                <Toolbar /> {/* This creates space for the fixed AppBar */}
+                <Toolbar />
                 <Container maxWidth="xl">
-                    {children}
+                    <Outlet />
                 </Container>
             </Box>
         </Box>
