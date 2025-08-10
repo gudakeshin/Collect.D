@@ -99,7 +99,7 @@ class APICredentialViewSet(viewsets.ModelViewSet):
     permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
-        return APICredential.objects.filter(company__user=self.request.user)
+        return APICredential.objects.filter(integration__company__user=self.request.user)
 
 class AuditLogViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = AuditLog.objects.all()

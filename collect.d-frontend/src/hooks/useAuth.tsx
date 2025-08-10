@@ -74,7 +74,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     const register = useCallback(async (username: string, email: string, password: string) => {
         try {
-            const response = await authService.register({ username, email, password });
+            const response = await authService.register(username, email, password);
             const { access, refresh, user } = response;
             localStorage.setItem('access_token', access);
             localStorage.setItem('refresh_token', refresh);
